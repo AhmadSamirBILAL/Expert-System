@@ -38,38 +38,36 @@ typedef struct {
     char input_buffer2[64];
 } AppStateData;
 
-// Static buttons declarations
+// Static buttons declarations with graphite/amber/red themes
 static Button menu_buttons[] = {
-    {380, 220, 200, 40, "New Workspace", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {380, 280, 200, 40, "Car Diagnostic", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {380, 340, 200, 40, "Medical Demo", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {380, 400, 200, 40, "How to Use", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {380, 460, 200, 40, "Exit", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0}
+    {380, 260, 200, 45, "Start Workbench", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {380, 330, 200, 45, "How to Use", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {380, 400, 200, 45, "Exit", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0}
 };
 static const int MENU_BTN_COUNT = sizeof(menu_buttons) / sizeof(menu_buttons[0]);
 
-static Button btn_how_back = {380, 560, 200, 40, "Back", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0};
-static Button btn_graph_back = {380, 560, 200, 40, "Back to Workbench", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0};
+static Button btn_how_back = {380, 560, 200, 40, "Back", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
+static Button btn_graph_back = {380, 560, 200, 40, "Back to Workbench", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
 
 // Workbench buttons
 static Button wb_buttons[] = {
-    {20, 460, 140, 35, "Add Rule", {51, 65, 85, 255}, {34, 197, 94, 255}, {248, 250, 252, 255}, 0},
-    {175, 460, 140, 35, "Delete Rule", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0},
-    {330, 460, 140, 35, "Clear Rules", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0},
-    {490, 460, 140, 35, "Add Fact", {51, 65, 85, 255}, {34, 197, 94, 255}, {248, 250, 252, 255}, 0},
-    {645, 460, 140, 35, "Delete Fact", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0},
-    {800, 460, 140, 35, "Clear Facts", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0},
-    {20, 510, 210, 30, "Scroll Up", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {250, 510, 220, 30, "Scroll Down", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {490, 510, 210, 30, "Run Inference", {51, 65, 85, 255}, {250, 204, 21, 255}, {15, 23, 42, 255}, 0},
-    {715, 510, 225, 30, "Show Graph", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0},
-    {380, 565, 200, 35, "Main Menu", {51, 65, 85, 255}, {6, 182, 212, 255}, {248, 250, 252, 255}, 0}
+    {20, 460, 140, 35, "Add Rule", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {175, 460, 140, 35, "Delete Rule", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0},
+    {330, 460, 140, 35, "Clear Rules", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0},
+    {490, 460, 140, 35, "Add Fact", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {645, 460, 140, 35, "Delete Fact", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0},
+    {800, 460, 140, 35, "Clear Facts", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0},
+    {20, 510, 210, 30, "Scroll Up", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {250, 510, 220, 30, "Scroll Down", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {490, 510, 210, 30, "Run Inference", {249, 115, 22, 255}, {251, 146, 60, 255}, {9, 9, 11, 255}, 0},
+    {715, 510, 225, 30, "Show Graph", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0},
+    {380, 565, 200, 35, "Main Menu", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0}
 };
 static const int WB_BTN_COUNT = sizeof(wb_buttons) / sizeof(wb_buttons[0]);
 
 // Modal action buttons
-static Button btn_modal_save = {330, 420, 140, 35, "Save", {51, 65, 85, 255}, {34, 197, 94, 255}, {248, 250, 252, 255}, 0};
-static Button btn_modal_cancel = {490, 420, 140, 35, "Cancel", {51, 65, 85, 255}, {239, 68, 68, 255}, {248, 250, 252, 255}, 0};
+static Button btn_modal_save = {330, 420, 140, 35, "Save", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
+static Button btn_modal_cancel = {490, 420, 140, 35, "Cancel", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0};
 
 static void add_log_line(AppStateData *app, const char *msg) {
     if (app->log_count < 12) {
@@ -92,105 +90,6 @@ static void clear_logs(AppStateData *app) {
         app->logs[i] = NULL;
         app->log_buffers[i][0] = '\0';
     }
-}
-
-static void load_car_diagnostic_demo(AppStateData *app) {
-    bc_vider(&app->BC);
-    liste_vider(&app->BF);
-    hash_table_clear(&app->ht);
-    dependances_vider(&app->GD);
-    clear_logs(app);
-
-    // R1: !reservoirVide & pharesFonctionnent & !moteurDemarre => problemeBougie
-    Regle r1;
-    regle_creer(&r1);
-    regle_ajouter_premisse(&r1, "!reservoirVide");
-    regle_ajouter_premisse(&r1, "pharesFonctionnent");
-    regle_ajouter_premisse(&r1, "!moteurDemarre");
-    regle_fixer_conclusion(&r1, "problemeBougie");
-    bc_ajouter_regle_en_queue(&app->BC, &r1);
-    regle_detruire(&r1);
-
-    // R2: !moteurDemarre & !pharesFonctionnent => problemeBatterie
-    Regle r2;
-    regle_creer(&r2);
-    regle_ajouter_premisse(&r2, "!moteurDemarre");
-    regle_ajouter_premisse(&r2, "!pharesFonctionnent");
-    regle_fixer_conclusion(&r2, "problemeBatterie");
-    bc_ajouter_regle_en_queue(&app->BC, &r2);
-    regle_detruire(&r2);
-
-    // R3: moteurDemarre & !pharesFonctionnent => problemeStarter
-    Regle r3;
-    regle_creer(&r3);
-    regle_ajouter_premisse(&r3, "moteurDemarre");
-    regle_ajouter_premisse(&r3, "!pharesFonctionnent");
-    regle_fixer_conclusion(&r3, "problemeStarter");
-    bc_ajouter_regle_en_queue(&app->BC, &r3);
-    regle_detruire(&r3);
-
-    // Add base facts: !reservoirVide, pharesFonctionnent, !moteurDemarre
-    liste_ajouter_fin(&app->BF, "!reservoirVide");
-    liste_ajouter_fin(&app->BF, "pharesFonctionnent");
-    liste_ajouter_fin(&app->BF, "!moteurDemarre");
-
-    // Populate hash table
-    for (NoeudListe *p = app->BF.head; p; p = p->next) {
-        hash_table_insert(&app->ht, p->s);
-    }
-
-    add_log_line(app, "Car Diagnostic Demo loaded successfully.");
-    add_log_line(app, "Rules count: 3. Base facts count: 3.");
-    add_log_line(app, "Click 'Run Inference' to launch.");
-}
-
-static void load_medical_diagnostic_demo(AppStateData *app) {
-    bc_vider(&app->BC);
-    liste_vider(&app->BF);
-    hash_table_clear(&app->ht);
-    dependances_vider(&app->GD);
-    clear_logs(app);
-
-    // R1: fever & cough => flu
-    Regle r1;
-    regle_creer(&r1);
-    regle_ajouter_premisse(&r1, "fever");
-    regle_ajouter_premisse(&r1, "cough");
-    regle_fixer_conclusion(&r1, "flu");
-    bc_ajouter_regle_en_queue(&app->BC, &r1);
-    regle_detruire(&r1);
-
-    // R2: flu & high_temp => consult_doctor
-    Regle r2;
-    regle_creer(&r2);
-    regle_ajouter_premisse(&r2, "flu");
-    regle_ajouter_premisse(&r2, "high_temp");
-    regle_fixer_conclusion(&r2, "consult_doctor");
-    bc_ajouter_regle_en_queue(&app->BC, &r2);
-    regle_detruire(&r2);
-
-    // R3: runny_nose & sneeze => cold
-    Regle r3;
-    regle_creer(&r3);
-    regle_ajouter_premisse(&r3, "runny_nose");
-    regle_ajouter_premisse(&r3, "sneeze");
-    regle_fixer_conclusion(&r3, "cold");
-    bc_ajouter_regle_en_queue(&app->BC, &r3);
-    regle_detruire(&r3);
-
-    // Add base facts: fever, cough, high_temp
-    liste_ajouter_fin(&app->BF, "fever");
-    liste_ajouter_fin(&app->BF, "cough");
-    liste_ajouter_fin(&app->BF, "high_temp");
-
-    // Populate hash table
-    for (NoeudListe *p = app->BF.head; p; p = p->next) {
-        hash_table_insert(&app->ht, p->s);
-    }
-
-    add_log_line(app, "Medical Diagnostic Demo loaded successfully.");
-    add_log_line(app, "Rules count: 3. Base facts count: 3.");
-    add_log_line(app, "Click 'Run Inference' to test chaining.");
 }
 
 static void run_inference_engine(AppStateData *app) {
@@ -338,7 +237,6 @@ static void handle_click_workbench(AppStateData *app, int mx, int my) {
     } else if (is_button_clicked(&wb_buttons[4], mx, my)) {
         // Delete Fact (handles cascading dependency tracking)
         if (app->selected_fact_idx != -1) {
-            // Find fact name from selected index
             NoeudListe *p = app->BF.head;
             for (int i = 0; i < app->selected_fact_idx; i++) p = p->next;
             
@@ -444,7 +342,7 @@ int run_app(void) {
                 switch (app.state) {
                     case STATE_MENU:
                         if (is_button_clicked(&menu_buttons[0], mx, my)) {
-                            // New Workspace
+                            // Start Workbench
                             bc_vider(&app.BC);
                             liste_vider(&app.BF);
                             hash_table_clear(&app.ht);
@@ -452,17 +350,9 @@ int run_app(void) {
                             clear_logs(&app);
                             app.state = STATE_WORKBENCH;
                         } else if (is_button_clicked(&menu_buttons[1], mx, my)) {
-                            // Car Diagnostic Demo
-                            load_car_diagnostic_demo(&app);
-                            app.state = STATE_WORKBENCH;
-                        } else if (is_button_clicked(&menu_buttons[2], mx, my)) {
-                            // Medical Diagnostic Demo
-                            load_medical_diagnostic_demo(&app);
-                            app.state = STATE_WORKBENCH;
-                        } else if (is_button_clicked(&menu_buttons[3], mx, my)) {
                             // How to Use
                             app.state = STATE_HOW_TO_USE;
-                        } else if (is_button_clicked(&menu_buttons[4], mx, my)) {
+                        } else if (is_button_clicked(&menu_buttons[2], mx, my)) {
                             // Exit
                             running = 0;
                         }

@@ -2,7 +2,7 @@
 
 An interactive, graphical **2D Expert System Workbench** implemented in pure C and SDL2. This project was developed as a modular application for the **LO21 course (Data Structures and Algorithms)** at the **University of Technology of Belfort-Montbéliard (UTBM)**.
 
-It implements a **Forward Chaining Inference Engine** with visual proof path tracing, preloaded templates, and a dynamic database of rules and facts.
+It features a custom **Cyber-Industrial Graphite & Amber** design with cybernetic corner panel frames, custom text inputs, and a visual node dependency graph traceback.
 
 ---
 
@@ -12,10 +12,8 @@ It implements a **Forward Chaining Inference Engine** with visual proof path tra
 * **Hash-Map Optimization Cache**: Integrates a custom hash table index lookup to check fact membership in $O(1)$ time, bypassing linear list scans.
 * **Visual Dependency Graph**: Builds a GrapheDependances (proof tree) showing how facts lead to other facts. Circular nodes represent facts, and directional arrowheads represent rules.
 * **Interactive Proof Trace**: Hovering over a derived fact highlights its entire recursive pedigree path in green, tracing back to the original user-entered facts.
-* **Custom Text-Input system**: Implement text boxes inside SDL2 using text-input event hooks to easily add rules and facts dynamically.
-* **Diagnostics Templates**:
-  * **Car Diagnostics Demo**: Loads the logic formulas from the course directives (`!reservoirVide & pharesFonctionnent & !moteurDemarre => problemeBougie`, etc.).
-  * **Medical Diagnosis Demo**: Loads a multi-tier clinical model (e.g., `fever & cough => flu`, `flu & high_temp => consult_doctor`) to showcase deep multi-level chaining.
+* **Custom Text-Input System**: Implement text boxes inside SDL2 using text-input event hooks to easily add rules and facts dynamically.
+* **Distinct Visual Design**: Designed with a deep graphite/charcoal layout, vibrant orange button controls, and custom double-bordered cybernetic panels.
 
 ---
 
@@ -28,8 +26,8 @@ The project is highly modular, splitting concerns into logical abstract datatype
 * `base_connaissances`: A linked list of rules representing the rule database.
 * `hach`: A bucket-chained hash map used to cache known facts for $O(1)$ lookup times.
 * `moteur` & `dependances`: Core forward chaining logic and proof traceback tree nodes.
-* `gui`: Core rendering code containing bitmap font drawers, panels, circle renderers, and arrow vector mathematics.
-* `app`: Core event loop, state machine router, demo loader, and modal input controllers.
+* `gui`: Core rendering code containing bitmap font drawers, cybernetic panels, circle renderers, and arrow vector mathematics.
+* `app`: Core event loop, state machine router, and modal input controllers.
 
 ---
 
@@ -55,7 +53,7 @@ cmake -G "MinGW Makefiles" ..
 mingw32-make
 ```
 
-Upon successful compilation, the compiled binary `LO21_ExpertSystem.exe` will be generated in your `build` directory, and the required `SDL2.dll` library will be automatically copied next to it.
+Upon successful compilation, the compiled binary `LO21_A25_1_.exe` will be generated in your `build` directory, and the required `SDL2.dll` library will be automatically copied next to it.
 
 ---
 
@@ -68,4 +66,4 @@ Upon successful compilation, the compiled binary `LO21_ExpertSystem.exe` will be
 2. **Launch Inference**:
    - Click "Run Inference". The log console will print each deduction step.
 3. **Inspect the Graph**:
-   - Click "Show Graph". Hover your mouse over the derived Magenta nodes to highlight their logical proof chain back to the Cyan base facts.
+   - Click "Show Graph". Hover your mouse over the derived Violet nodes to highlight their logical proof chain back to the Blue base facts.

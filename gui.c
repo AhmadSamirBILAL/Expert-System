@@ -5,17 +5,17 @@
 #include <stdlib.h>
 #include <math.h>
 
-// Color palette definitions
-const SDL_Color COLOR_BG = {15, 23, 42, 255};            // Slate 900
-const SDL_Color COLOR_PANEL_BG = {30, 41, 59, 255};      // Slate 800
-const SDL_Color COLOR_BORDER = {71, 85, 105, 255};        // Slate 600
-const SDL_Color COLOR_TEXT = {248, 250, 252, 255};        // Slate 50
-const SDL_Color COLOR_TEXT_MUTED = {148, 163, 184, 255};  // Slate 400
-const SDL_Color COLOR_HIGHLIGHT = {250, 204, 21, 255};    // Yellow 400
-const SDL_Color COLOR_NODE_BASE = {6, 182, 212, 255};      // Cyan 500
-const SDL_Color COLOR_NODE_DEDUCED = {217, 70, 239, 255};  // Magenta 500
-const SDL_Color COLOR_ARROW = {100, 116, 139, 255};        // Slate 500
-const SDL_Color COLOR_ARROW_ACTIVE = {34, 197, 94, 255};   // Green 500
+// Color palette definitions - Cyber-Industrial Graphite, Amber, and Violet
+const SDL_Color COLOR_BG = {24, 24, 27, 255};             // Zinc 900 (Dark Graphite)
+const SDL_Color COLOR_PANEL_BG = {9, 9, 11, 255};         // Zinc 950 (Matte Black)
+const SDL_Color COLOR_BORDER = {63, 63, 70, 255};          // Zinc 700 (Medium Zinc Gray)
+const SDL_Color COLOR_TEXT = {244, 244, 245, 255};          // Zinc 100 (Crisp Silver White)
+const SDL_Color COLOR_TEXT_MUTED = {113, 113, 122, 255};    // Zinc 500 (Muted Zinc Gray)
+const SDL_Color COLOR_HIGHLIGHT = {249, 115, 22, 255};      // Amber / Neon Orange 500
+const SDL_Color COLOR_NODE_BASE = {59, 130, 246, 255};      // Electric Blue 500
+const SDL_Color COLOR_NODE_DEDUCED = {139, 92, 246, 255};   // Vibrant Violet 500
+const SDL_Color COLOR_ARROW = {82, 82, 91, 255};            // Zinc 600
+const SDL_Color COLOR_ARROW_ACTIVE = {16, 185, 129, 255};   // Electric Green 500
 
 // Dependency Graph Visual Node representation
 typedef struct {
@@ -29,6 +29,40 @@ typedef struct {
 
 static VisualNode nodes[128];
 static size_t node_count = 0;
+
+static void draw_cyber_panel(SDL_Renderer *renderer, SDL_Rect rect, SDL_Color bg_color, SDL_Color border_color, SDL_Color corner_color) {
+    // Fill background
+    SDL_SetRenderDrawColor(renderer, bg_color.r, bg_color.g, bg_color.b, bg_color.a);
+    SDL_RenderFillRect(renderer, &rect);
+
+    // Draw border outline
+    SDL_SetRenderDrawColor(renderer, border_color.r, border_color.g, border_color.b, border_color.a);
+    SDL_RenderDrawRect(renderer, &rect);
+
+    // Draw corner brackets
+    SDL_SetRenderDrawColor(renderer, corner_color.r, corner_color.g, corner_color.b, corner_color.a);
+    int x = rect.x;
+    int y = rect.y;
+    int w = rect.w;
+    int h = rect.h;
+    int len = 8; // length of brackets
+
+    // Top-Left
+    SDL_RenderDrawLine(renderer, x, y, x + len, y);
+    SDL_RenderDrawLine(renderer, x, y, x, y + len);
+
+    // Top-Right
+    SDL_RenderDrawLine(renderer, x + w - 1, y, x + w - 1 - len, y);
+    SDL_RenderDrawLine(renderer, x + w - 1, y, x + w - 1, y + len);
+
+    // Bottom-Left
+    SDL_RenderDrawLine(renderer, x, y + h - 1, x + len, y + h - 1);
+    SDL_RenderDrawLine(renderer, x, y + h - 1, x, y + h - 1 - len);
+
+    // Bottom-Right
+    SDL_RenderDrawLine(renderer, x + w - 1, y + h - 1, x + w - 1 - len, y + h - 1);
+    SDL_RenderDrawLine(renderer, x + w - 1, y + h - 1, x + w - 1, y + h - 1 - len);
+}
 
 void draw_char(SDL_Renderer *renderer, char c, int x, int y, int scale, SDL_Color color) {
     if (c < 32 || c > 127) {
@@ -81,15 +115,10 @@ void draw_button(SDL_Renderer *renderer, Button *btn, int mx, int my) {
     btn->is_hovered = (mx >= btn->x && mx < btn->x + btn->w && my >= btn->y && my < btn->y + btn->h);
     
     SDL_Color bg = btn->is_hovered ? btn->hover_color : btn->bg_color;
+    SDL_Color text_col = btn->is_hovered ? (SDL_Color){9, 9, 11, 255} : btn->text_color;
     
-    SDL_SetRenderDrawColor(renderer, bg.r, bg.g, bg.b, bg.a);
-    SDL_Rect rect = {btn->x, btn->y, btn->w, btn->h};
-    SDL_RenderFillRect(renderer, &rect);
-
-    SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, COLOR_BORDER.a);
-    SDL_RenderDrawRect(renderer, &rect);
-
-    draw_string_centered(renderer, btn->label, btn->x + btn->w / 2, btn->y + btn->h / 2, 2, btn->text_color);
+    draw_cyber_panel(renderer, (SDL_Rect){btn->x, btn->y, btn->w, btn->h}, bg, COLOR_BORDER, btn->is_hovered ? COLOR_TEXT : COLOR_HIGHLIGHT);
+    draw_string_centered(renderer, btn->label, btn->x + btn->w / 2, btn->y + btn->h / 2, 2, text_col);
 }
 
 int is_button_clicked(const Button *btn, int mx, int my) {
@@ -109,7 +138,7 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
     draw_string_centered(renderer, "HOW TO USE", 480, 50, 4, COLOR_HIGHLIGHT);
 
     draw_string(renderer, 
-        "1. Create custom expert rules and facts, or load pre-made templates.\n\n"
+        "1. Create custom expert rules and facts using the workbench.\n\n"
         "2. An expert rule is written as a list of preconditions (premises)\n"
         "   leading to a conclusion. e.g. IF A & B THEN C.\n\n"
         "3. Facts are propositions believed to be true. e.g. A, B.\n\n"
@@ -134,26 +163,17 @@ void draw_workbench_screen(SDL_Renderer *renderer,
     // 1. Draw panels
     // Left Panel: Rules (BC)
     SDL_Rect bc_panel = {20, 80, 450, 360};
-    SDL_SetRenderDrawColor(renderer, COLOR_PANEL_BG.r, COLOR_PANEL_BG.g, COLOR_PANEL_BG.b, 255);
-    SDL_RenderFillRect(renderer, &bc_panel);
-    SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 255);
-    SDL_RenderDrawRect(renderer, &bc_panel);
+    draw_cyber_panel(renderer, bc_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
     draw_string(renderer, "KNOWLEDGE BASE (RULES)", 35, 95, 2, COLOR_HIGHLIGHT);
 
     // Right-top Panel: Facts (BF)
     SDL_Rect bf_panel = {490, 80, 450, 200};
-    SDL_SetRenderDrawColor(renderer, COLOR_PANEL_BG.r, COLOR_PANEL_BG.g, COLOR_PANEL_BG.b, 255);
-    SDL_RenderFillRect(renderer, &bf_panel);
-    SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 255);
-    SDL_RenderDrawRect(renderer, &bf_panel);
+    draw_cyber_panel(renderer, bf_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
     draw_string(renderer, "FACTS BASE (PROPOSITIONS)", 505, 95, 2, COLOR_HIGHLIGHT);
 
     // Right-bottom Panel: Logs / Inference results
     SDL_Rect log_panel = {490, 295, 450, 145};
-    SDL_SetRenderDrawColor(renderer, COLOR_PANEL_BG.r, COLOR_PANEL_BG.g, COLOR_PANEL_BG.b, 255);
-    SDL_RenderFillRect(renderer, &log_panel);
-    SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 255);
-    SDL_RenderDrawRect(renderer, &log_panel);
+    draw_cyber_panel(renderer, log_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
     draw_string(renderer, "INFERENCE EXECUTION LOGS", 505, 305, 2, COLOR_HIGHLIGHT);
 
     // 2. Render rules list (Scrollable)
@@ -258,10 +278,7 @@ void draw_input_modal(SDL_Renderer *renderer,
 
     // Modal bounding box
     SDL_Rect box = {230, 150, 500, 340};
-    SDL_SetRenderDrawColor(renderer, COLOR_PANEL_BG.r, COLOR_PANEL_BG.g, COLOR_PANEL_BG.b, 255);
-    SDL_RenderFillRect(renderer, &box);
-    SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 255);
-    SDL_RenderDrawRect(renderer, &box);
+    draw_cyber_panel(renderer, box, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
 
     // Title
     draw_string_centered(renderer, title, 480, 185, 3, COLOR_HIGHLIGHT);
@@ -269,12 +286,7 @@ void draw_input_modal(SDL_Renderer *renderer,
     // Input block 1
     draw_string(renderer, prompt1, 260, 230, 2, COLOR_TEXT);
     SDL_Rect field1 = {260, 255, 440, 35};
-    SDL_SetRenderDrawColor(renderer, COLOR_BG.r, COLOR_BG.g, COLOR_BG.b, 255);
-    SDL_RenderFillRect(renderer, &field1);
-    SDL_SetRenderDrawColor(renderer, active1 ? COLOR_HIGHLIGHT.r : COLOR_BORDER.r, 
-                           active1 ? COLOR_HIGHLIGHT.g : COLOR_BORDER.g, 
-                           active1 ? COLOR_HIGHLIGHT.b : COLOR_BORDER.b, 255);
-    SDL_RenderDrawRect(renderer, &field1);
+    draw_cyber_panel(renderer, field1, COLOR_BG, active1 ? COLOR_HIGHLIGHT : COLOR_BORDER, active1 ? COLOR_HIGHLIGHT : COLOR_BORDER);
     
     char show_input1[64];
     strcpy(show_input1, input1);
@@ -287,12 +299,7 @@ void draw_input_modal(SDL_Renderer *renderer,
     if (prompt2 != NULL) {
         draw_string(renderer, prompt2, 260, 310, 2, COLOR_TEXT);
         SDL_Rect field2 = {260, 335, 440, 35};
-        SDL_SetRenderDrawColor(renderer, COLOR_BG.r, COLOR_BG.g, COLOR_BG.b, 255);
-        SDL_RenderFillRect(renderer, &field2);
-        SDL_SetRenderDrawColor(renderer, active2 ? COLOR_HIGHLIGHT.r : COLOR_BORDER.r, 
-                               active2 ? COLOR_HIGHLIGHT.g : COLOR_BORDER.g, 
-                               active2 ? COLOR_HIGHLIGHT.b : COLOR_BORDER.b, 255);
-        SDL_RenderDrawRect(renderer, &field2);
+        draw_cyber_panel(renderer, field2, COLOR_BG, active2 ? COLOR_HIGHLIGHT : COLOR_BORDER, active2 ? COLOR_HIGHLIGHT : COLOR_BORDER);
 
         char show_input2[64];
         strcpy(show_input2, input2);
