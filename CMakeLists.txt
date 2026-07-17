@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(LO21_ExpertSystem C)
+project(LO21_A25_1_ C)
 
 set(CMAKE_C_STANDARD 11)
 
@@ -21,13 +21,13 @@ set(SOURCES
         app.c
 )
 
-add_executable(LO21_ExpertSystem ${SOURCES})
+add_executable(LO21_A25_1_ ${SOURCES})
 
 # Link dynamic libraries in correct order (SDL2main first, then SDL2)
-target_link_libraries(LO21_ExpertSystem PRIVATE SDL2::SDL2main SDL2::SDL2)
+target_link_libraries(LO21_A25_1_ PRIVATE SDL2::SDL2main SDL2::SDL2)
 
 # Auto-copy SDL2.dll to build directory
-add_custom_command(TARGET LO21_ExpertSystem POST_BUILD
+add_custom_command(TARGET LO21_A25_1_ POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/SDL2-2.30.5/x86_64-w64-mingw32/bin/SDL2.dll"
-        $<TARGET_FILE_DIR:LO21_ExpertSystem>)
+        $<TARGET_FILE_DIR:LO21_A25_1_>)
