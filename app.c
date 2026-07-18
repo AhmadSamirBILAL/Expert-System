@@ -100,7 +100,12 @@ static void run_inference_engine(AppStateData *app) {
     clear_logs(app);
     add_log_line(app, "Launching Forward Chaining Inference...");
 
-    // Clear hash table and sync with current facts base
+    // Restore BF to only base facts by removing previously deduced facts stored in GD
+    for (Dependance *d = app->GD.head; d; d = d->next) {
+        liste_supprimer_premiere(&app->BF, d->fait);
+    }
+
+    // Clear hash table and sync with base facts
     hash_table_clear(&app->ht);
     for (NoeudListe *p = app->BF.head; p; p = p->next) {
         hash_table_insert(&app->ht, p->s);
