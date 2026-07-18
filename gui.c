@@ -75,11 +75,18 @@ void draw_char(SDL_Renderer *renderer, char c, int x, int y, int scale, SDL_Colo
         unsigned char b = font_5x7[(unsigned char)c][col];
         for (int row = 0; row < 7; row++) {
             if ((b >> row) & 1) {
+                // High-tech italicized slant: shifts top rows to the right
+                int slant_offset = (6 - row) * scale / 3;
+
+                // Dot-matrix rendering: leaves a 1-pixel gap for clean HUD text texture
+                int draw_w = (scale > 1) ? (scale - 1) : 1;
+                int draw_h = (scale > 1) ? (scale - 1) : 1;
+
                 SDL_Rect pixel_rect = {
-                    x + col * scale,
+                    x + col * scale + slant_offset,
                     y + row * scale,
-                    scale,
-                    scale
+                    draw_w,
+                    draw_h
                 };
                 SDL_RenderFillRect(renderer, &pixel_rect);
             }
@@ -107,8 +114,9 @@ void draw_string_centered(SDL_Renderer *renderer, const char *str, int cx, int c
         len++;
     }
     int w = len * 6 * scale - scale;
+    int slant_max = 2 * scale; // Width shift offset from italics slant
     int h = 7 * scale;
-    draw_string(renderer, str, cx - w / 2, cy - h / 2, scale, color);
+    draw_string(renderer, str, cx - (w + slant_max) / 2, cy - h / 2, scale, color);
 }
 
 void draw_button(SDL_Renderer *renderer, Button *btn, int mx, int my) {
