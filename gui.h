@@ -56,7 +56,7 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
 void draw_workbench_screen(SDL_Renderer *renderer, 
                            const BaseConnaissances *BC, size_t rule_scroll_offset, int selected_rule_idx,
                            const BaseFaits *BF, int selected_fact_idx,
-                           const char *log_lines[7], size_t log_count,
+                           const char *log_lines[6], size_t log_count,
                            Button *buttons, int btn_count,
                            int mx, int my);
 

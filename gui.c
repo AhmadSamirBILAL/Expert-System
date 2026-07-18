@@ -71,22 +71,16 @@ void draw_char(SDL_Renderer *renderer, char c, int x, int y, int scale, SDL_Colo
 
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
 
-    for (int col = 0; col < 5; col++) {
-        unsigned char b = font_5x7[(unsigned char)c][col];
-        for (int row = 0; row < 7; row++) {
-            if ((b >> row) & 1) {
-                // High-tech italicized slant: shifts top rows to the right
-                int slant_offset = (6 - row) * scale / 3;
-
-                // Dot-matrix rendering: leaves a 1-pixel gap for clean HUD text texture
-                int draw_w = (scale > 1) ? (scale - 1) : 1;
-                int draw_h = (scale > 1) ? (scale - 1) : 1;
-
+    // Render 16 rows of 8-pixel scanlines
+    for (int row = 0; row < 16; row++) {
+        unsigned char b = font_8x16[(unsigned char)c][row];
+        for (int col = 0; col < 8; col++) {
+            if ((b >> (7 - col)) & 1) {
                 SDL_Rect pixel_rect = {
-                    x + col * scale + slant_offset,
+                    x + col * scale,
                     y + row * scale,
-                    draw_w,
-                    draw_h
+                    scale,
+                    scale
                 };
                 SDL_RenderFillRect(renderer, &pixel_rect);
             }
@@ -100,10 +94,10 @@ void draw_string(SDL_Renderer *renderer, const char *str, int x, int y, int scal
     for (int i = 0; str[i] != '\0'; i++) {
         if (str[i] == '\n') {
             cur_x = x;
-            cur_y += 8 * scale;
+            cur_y += 18 * scale;
         } else {
             draw_char(renderer, str[i], cur_x, cur_y, scale, color);
-            cur_x += 6 * scale;
+            cur_x += 8 * scale;
         }
     }
 }
@@ -113,10 +107,9 @@ void draw_string_centered(SDL_Renderer *renderer, const char *str, int cx, int c
     while (str[len] != '\0' && str[len] != '\n') {
         len++;
     }
-    int w = len * 6 * scale - scale;
-    int slant_max = 2 * scale; // Width shift offset from italics slant
-    int h = 7 * scale;
-    draw_string(renderer, str, cx - (w + slant_max) / 2, cy - h / 2, scale, color);
+    int w = len * 8 * scale;
+    int h = 16 * scale;
+    draw_string(renderer, str, cx - w / 2, cy - h / 2, scale, color);
 }
 
 void draw_button(SDL_Renderer *renderer, Button *btn, int mx, int my) {
@@ -126,7 +119,7 @@ void draw_button(SDL_Renderer *renderer, Button *btn, int mx, int my) {
     SDL_Color text_col = btn->is_hovered ? (SDL_Color){9, 9, 11, 255} : btn->text_color;
     
     draw_cyber_panel(renderer, (SDL_Rect){btn->x, btn->y, btn->w, btn->h}, bg, COLOR_BORDER, btn->is_hovered ? COLOR_TEXT : COLOR_HIGHLIGHT);
-    draw_string_centered(renderer, btn->label, btn->x + btn->w / 2, btn->y + btn->h / 2, 2, text_col);
+    draw_string_centered(renderer, btn->label, btn->x + btn->w / 2, btn->y + btn->h / 2, 1, text_col);
 }
 
 int is_button_clicked(const Button *btn, int mx, int my) {
@@ -134,8 +127,8 @@ int is_button_clicked(const Button *btn, int mx, int my) {
 }
 
 void draw_menu_screen(SDL_Renderer *renderer, Button *buttons, int btn_count, int mx, int my) {
-    draw_string_centered(renderer, "EXPERT SYSTEM WORKBENCH", 480, 100, 4, COLOR_HIGHLIGHT);
-    draw_string_centered(renderer, "UTBM LO21 Project Portfolio Showcase", 480, 150, 2, COLOR_TEXT_MUTED);
+    draw_string_centered(renderer, "EXPERT SYSTEM WORKBENCH", 480, 100, 2, COLOR_HIGHLIGHT);
+    draw_string_centered(renderer, "UTBM LO21 Project Portfolio Showcase", 480, 140, 1, COLOR_TEXT_MUTED);
 
     for (int i = 0; i < btn_count; i++) {
         draw_button(renderer, &buttons[i], mx, my);
@@ -143,7 +136,7 @@ void draw_menu_screen(SDL_Renderer *renderer, Button *buttons, int btn_count, in
 }
 
 void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, int my) {
-    draw_string_centered(renderer, "HOW TO USE", 480, 50, 4, COLOR_HIGHLIGHT);
+    draw_string_centered(renderer, "HOW TO USE", 480, 50, 2, COLOR_HIGHLIGHT);
 
     draw_string(renderer, 
         "1. Create custom expert rules and facts using the workbench.\n\n"
@@ -157,7 +150,7 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
         "5. The engine constructs a GrapheDependances (Dependency Graph)\n"
         "   to track how conclusions are reached from original base facts.\n\n"
         "6. Press 'Show Graph' to visually inspect the deduction paths.", 
-        80, 120, 2, COLOR_TEXT);
+        80, 120, 1, COLOR_TEXT);
 
     draw_button(renderer, back_btn, mx, my);
 }
@@ -165,36 +158,36 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
 void draw_workbench_screen(SDL_Renderer *renderer, 
                            const BaseConnaissances *BC, size_t rule_scroll_offset, int selected_rule_idx,
                            const BaseFaits *BF, int selected_fact_idx,
-                           const char *log_lines[7], size_t log_count,
+                           const char *log_lines[6], size_t log_count,
                            Button *buttons, int btn_count,
                            int mx, int my) {
     // 1. Draw panels
     // Left Panel: Rules (BC)
     SDL_Rect bc_panel = {20, 80, 450, 360};
     draw_cyber_panel(renderer, bc_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
-    draw_string(renderer, "KNOWLEDGE BASE (RULES)", 35, 95, 2, COLOR_HIGHLIGHT);
+    draw_string(renderer, "KNOWLEDGE BASE (RULES)", 35, 95, 1, COLOR_HIGHLIGHT);
 
     // Right-top Panel: Facts (BF)
     SDL_Rect bf_panel = {490, 80, 450, 200};
     draw_cyber_panel(renderer, bf_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
-    draw_string(renderer, "FACTS BASE (PROPOSITIONS)", 505, 95, 2, COLOR_HIGHLIGHT);
+    draw_string(renderer, "FACTS BASE (PROPOSITIONS)", 505, 95, 1, COLOR_HIGHLIGHT);
 
     // Right-bottom Panel: Logs / Inference results
     SDL_Rect log_panel = {490, 295, 450, 145};
     draw_cyber_panel(renderer, log_panel, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
-    draw_string(renderer, "INFERENCE EXECUTION LOGS", 505, 305, 2, COLOR_HIGHLIGHT);
+    draw_string(renderer, "INFERENCE EXECUTION LOGS", 505, 305, 1, COLOR_HIGHLIGHT);
 
     // 2. Render rules list (Scrollable)
     size_t visible_rules_count = 12;
     size_t idx = 0;
-    int draw_y = 135;
+    int draw_y = 130;
     for (BCNode *n = BC->head; n != NULL; n = n->next, idx++) {
         if (idx < rule_scroll_offset) continue;
         if (idx >= rule_scroll_offset + visible_rules_count) break;
 
         // Render selection highlight background
         if ((int)idx == selected_rule_idx) {
-            SDL_Rect select_rect = {25, draw_y - 2, 440, 18};
+            SDL_Rect select_rect = {25, draw_y - 2, 440, 20};
             SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 100);
             SDL_RenderFillRect(renderer, &select_rect);
         }
@@ -210,18 +203,18 @@ void draw_workbench_screen(SDL_Renderer *renderer,
         strcat(rule_str, n->regle.conclusion ? n->regle.conclusion : "none");
 
         // Crop long rule text to fit screen
-        if (strlen(rule_str) > 36) {
-            rule_str[33] = '.';
-            rule_str[34] = '.';
-            rule_str[35] = '.';
-            rule_str[36] = '\0';
+        if (strlen(rule_str) > 48) {
+            rule_str[45] = '.';
+            rule_str[46] = '.';
+            rule_str[47] = '.';
+            rule_str[48] = '\0';
         }
 
-        draw_string(renderer, rule_str, 35, draw_y, 2, ((int)idx == selected_rule_idx) ? COLOR_HIGHLIGHT : COLOR_TEXT);
+        draw_string(renderer, rule_str, 35, draw_y, 1, ((int)idx == selected_rule_idx) ? COLOR_HIGHLIGHT : COLOR_TEXT);
         draw_y += 24;
     }
     if (bc_est_vide(BC)) {
-        draw_string(renderer, "(no rules defined yet)", 35, 150, 2, COLOR_TEXT_MUTED);
+        draw_string(renderer, "(no rules defined yet)", 35, 130, 1, COLOR_TEXT_MUTED);
     }
 
     // 3. Render facts base list (wrap lines dynamically)
@@ -229,40 +222,40 @@ void draw_workbench_screen(SDL_Renderer *renderer,
     size_t fact_idx = 0;
     for (NoeudListe *p = BF->head; p; p = p->next, fact_idx++) {
         if ((int)fact_idx == selected_fact_idx) {
-            SDL_Rect select_rect = {fx - 5, fy - 2, 100, 16};
+            SDL_Rect select_rect = {fx - 5, fy - 2, 100, 20};
             SDL_SetRenderDrawColor(renderer, COLOR_BORDER.r, COLOR_BORDER.g, COLOR_BORDER.b, 100);
             SDL_RenderFillRect(renderer, &select_rect);
         }
 
         char fact_str[32];
         sprintf(fact_str, "- %s", p->s);
-        if (strlen(fact_str) > 13) {
+        if (strlen(fact_str) > 11) {
+            fact_str[8] = '.';
+            fact_str[9] = '.';
             fact_str[10] = '.';
-            fact_str[11] = '.';
-            fact_str[12] = '.';
-            fact_str[13] = '\0';
+            fact_str[11] = '\0';
         }
 
-        draw_string(renderer, fact_str, fx, fy, 2, ((int)fact_idx == selected_fact_idx) ? COLOR_HIGHLIGHT : COLOR_TEXT);
+        draw_string(renderer, fact_str, fx, fy, 1, ((int)fact_idx == selected_fact_idx) ? COLOR_HIGHLIGHT : COLOR_TEXT);
         fx += 105;
         if (fx > 910) {
             fx = 510;
-            fy += 22;
+            fy += 24;
             if (fy > 250) break; // Bounding limit
         }
     }
     if (liste_est_vide(BF)) {
-        draw_string(renderer, "(no active facts in base)", 505, 130, 2, COLOR_TEXT_MUTED);
+        draw_string(renderer, "(no active facts in base)", 505, 130, 1, COLOR_TEXT_MUTED);
     }
 
     // 4. Render log lines
-    int ly = 335;
+    int ly = 328;
     for (size_t i = 0; i < log_count; i++) {
         draw_string(renderer, log_lines[i], 505, ly, 1, COLOR_TEXT);
-        ly += 14;
+        ly += 16;
     }
     if (log_count == 0) {
-        draw_string(renderer, "Waiting for inference execution...", 505, 335, 2, COLOR_TEXT_MUTED);
+        draw_string(renderer, "Waiting for inference execution...", 505, 328, 1, COLOR_TEXT_MUTED);
     }
 
     // 5. Render control buttons
@@ -289,10 +282,10 @@ void draw_input_modal(SDL_Renderer *renderer,
     draw_cyber_panel(renderer, box, COLOR_PANEL_BG, COLOR_BORDER, COLOR_HIGHLIGHT);
 
     // Title
-    draw_string_centered(renderer, title, 480, 185, 3, COLOR_HIGHLIGHT);
+    draw_string_centered(renderer, title, 480, 185, 2, COLOR_HIGHLIGHT);
 
     // Input block 1
-    draw_string(renderer, prompt1, 260, 230, 2, COLOR_TEXT);
+    draw_string(renderer, prompt1, 260, 230, 1, COLOR_TEXT);
     SDL_Rect field1 = {260, 255, 440, 35};
     draw_cyber_panel(renderer, field1, COLOR_BG, active1 ? COLOR_HIGHLIGHT : COLOR_BORDER, active1 ? COLOR_HIGHLIGHT : COLOR_BORDER);
     
@@ -301,11 +294,11 @@ void draw_input_modal(SDL_Renderer *renderer,
     if (active1 && (SDL_GetTicks() / 500) % 2 == 0) {
         strcat(show_input1, "_"); // Flashing cursor
     }
-    draw_string(renderer, show_input1, 275, 265, 2, COLOR_TEXT);
+    draw_string(renderer, show_input1, 275, 265, 1, COLOR_TEXT);
 
     // Input block 2 (if present)
     if (prompt2 != NULL) {
-        draw_string(renderer, prompt2, 260, 310, 2, COLOR_TEXT);
+        draw_string(renderer, prompt2, 260, 310, 1, COLOR_TEXT);
         SDL_Rect field2 = {260, 335, 440, 35};
         draw_cyber_panel(renderer, field2, COLOR_BG, active2 ? COLOR_HIGHLIGHT : COLOR_BORDER, active2 ? COLOR_HIGHLIGHT : COLOR_BORDER);
 
@@ -314,7 +307,7 @@ void draw_input_modal(SDL_Renderer *renderer,
         if (active2 && (SDL_GetTicks() / 500) % 2 == 0) {
             strcat(show_input2, "_");
         }
-        draw_string(renderer, show_input2, 275, 345, 2, COLOR_TEXT);
+        draw_string(renderer, show_input2, 275, 345, 1, COLOR_TEXT);
     }
 
     // Render action buttons
@@ -538,8 +531,8 @@ void draw_graph_screen(SDL_Renderer *renderer,
     }
 
     // 6. Draw header and back button
-    draw_string_centered(renderer, "VISUAL DEPENDENCY GRAPH", 480, 30, 3, COLOR_HIGHLIGHT);
-    draw_string_centered(renderer, "Hover over deduced nodes (Magenta) to trace proof chain", 480, 58, 2, COLOR_TEXT_MUTED);
+    draw_string_centered(renderer, "VISUAL DEPENDENCY GRAPH", 480, 30, 2, COLOR_HIGHLIGHT);
+    draw_string_centered(renderer, "Hover over deduced nodes (Magenta) to trace proof chain", 480, 58, 1, COLOR_TEXT_MUTED);
 
     draw_button(renderer, back_btn, mx, my);
 }
