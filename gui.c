@@ -128,7 +128,7 @@ int is_button_clicked(const Button *btn, int mx, int my) {
 
 void draw_menu_screen(SDL_Renderer *renderer, Button *buttons, int btn_count, int mx, int my) {
     draw_string_centered(renderer, "EXPERT SYSTEM WORKBENCH", 480, 100, 2, COLOR_HIGHLIGHT);
-    draw_string_centered(renderer, "UTBM LO21 Project", 480, 140, 1, COLOR_TEXT_MUTED);
+    draw_string_centered(renderer, "LO21 Project - UTBM", 480, 140, 1, COLOR_TEXT_MUTED);
 
     for (int i = 0; i < btn_count; i++) {
         draw_button(renderer, &buttons[i], mx, my);
