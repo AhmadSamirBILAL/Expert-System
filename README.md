@@ -6,7 +6,7 @@ It features a custom **Cyber-Industrial Graphite & Amber** design with cyberneti
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
 * **Forward Chaining Inference Engine**: Recursively evaluates rules from a Knowledge Base (`BaseConnaissances`) to derive new logical facts.
 * **Hash-Map Optimization Cache**: Integrates a custom hash table index lookup to check fact membership in $O(1)$ time, bypassing linear list scans.
@@ -17,7 +17,7 @@ It features a custom **Cyber-Industrial Graphite & Amber** design with cyberneti
 
 ---
 
-## 📂 Architecture and Data Structures
+##  Architecture and Data Structures
 
 The project is highly modular, splitting concerns into logical abstract datatypes (ADTs):
 
@@ -31,7 +31,7 @@ The project is highly modular, splitting concerns into logical abstract datatype
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -57,7 +57,7 @@ Upon successful compilation, the compiled binary `LO21_A25_1_.exe` will be gener
 
 ---
 
-## 💡 How to Use
+##  How to Use
 
 1. **Workbench Panel**:
    - Manage rules and facts inside the left and right panels.
