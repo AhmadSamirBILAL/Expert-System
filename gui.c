@@ -128,7 +128,7 @@ int is_button_clicked(const Button *btn, int mx, int my) {
 
 void draw_menu_screen(SDL_Renderer *renderer, Button *buttons, int btn_count, int mx, int my) {
     draw_string_centered(renderer, "EXPERT SYSTEM WORKBENCH", 480, 100, 2, COLOR_HIGHLIGHT);
-    draw_string_centered(renderer, "UTBM LO21 Project Portfolio Showcase", 480, 140, 1, COLOR_TEXT_MUTED);
+    draw_string_centered(renderer, "UTBM LO21 Project", 480, 140, 1, COLOR_TEXT_MUTED);
 
     for (int i = 0; i < btn_count; i++) {
         draw_button(renderer, &buttons[i], mx, my);
@@ -147,8 +147,8 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
         "   - The engine checks rules whose premises are fully satisfied.\n"
         "   - Deduces new facts and appends them to the active fact base.\n"
         "   - Repeats recursively until no new facts can be deduced.\n\n"
-        "5. The engine constructs a GrapheDependances (Dependency Graph)\n"
-        "   to track how conclusions are reached from original base facts.\n\n"
+        "5. The engine constructs a Dependency Graph to track how conclusions\n"
+        "   are reached from original base facts.\n\n"
         "6. Press 'Show Graph' to visually inspect the deduction paths.", 
         80, 120, 1, COLOR_TEXT);
 

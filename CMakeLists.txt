@@ -31,3 +31,15 @@ add_custom_command(TARGET LO21_A25_1_ POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_SOURCE_DIR}/SDL2-2.30.5/x86_64-w64-mingw32/bin/SDL2.dll"
         $<TARGET_FILE_DIR:LO21_A25_1_>)
+
+# Unit Tests target (no SDL2 dependency)
+set(TEST_SOURCES
+        tests.c
+        hach.c
+        moteur.c
+        base_connaissances.c
+        liste_chaine.c
+        regle.c
+        dependances.c
+)
+add_executable(LO21_Tests ${TEST_SOURCES})
