@@ -157,7 +157,7 @@ void draw_how_to_use_screen(SDL_Renderer *renderer, Button *back_btn, int mx, in
 void draw_workbench_screen(SDL_Renderer *renderer, 
                            const BaseConnaissances *BC, size_t rule_scroll_offset, int selected_rule_idx,
                            const BaseFaits *BF, int selected_fact_idx,
-                           const char *log_lines[12], size_t log_count,
+                           const char *log_lines[7], size_t log_count,
                            Button *buttons, int btn_count,
                            int mx, int my) {
     // 1. Draw panels
@@ -251,7 +251,7 @@ void draw_workbench_screen(SDL_Renderer *renderer,
     int ly = 335;
     for (size_t i = 0; i < log_count; i++) {
         draw_string(renderer, log_lines[i], 505, ly, 1, COLOR_TEXT);
-        ly += 16;
+        ly += 14;
     }
     if (log_count == 0) {
         draw_string(renderer, "Waiting for inference execution...", 505, 335, 2, COLOR_TEXT_MUTED);

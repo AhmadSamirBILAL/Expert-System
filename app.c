@@ -27,8 +27,8 @@ typedef struct {
     int selected_fact_idx;
 
     // Execution logs
-    const char *logs[12];
-    char log_buffers[12][256];
+    const char *logs[7];
+    char log_buffers[7][256];
     size_t log_count;
 
     // Text Input Modal state
@@ -47,7 +47,7 @@ static Button menu_buttons[] = {
 static const int MENU_BTN_COUNT = sizeof(menu_buttons) / sizeof(menu_buttons[0]);
 
 static Button btn_how_back = {380, 560, 200, 40, "Back", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
-static Button btn_graph_back = {380, 560, 200, 40, "Back to Workbench", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
+static Button btn_graph_back = {380, 560, 220, 40, "Back to Workbench", {39, 39, 42, 255}, {249, 115, 22, 255}, {244, 244, 245, 255}, 0};
 
 // Workbench buttons
 static Button wb_buttons[] = {
@@ -70,23 +70,27 @@ static Button btn_modal_save = {330, 420, 140, 35, "Save", {39, 39, 42, 255}, {2
 static Button btn_modal_cancel = {490, 420, 140, 35, "Cancel", {39, 39, 42, 255}, {239, 68, 68, 255}, {244, 244, 245, 255}, 0};
 
 static void add_log_line(AppStateData *app, const char *msg) {
-    if (app->log_count < 12) {
-        strcpy(app->log_buffers[app->log_count], msg);
+    char temp[256];
+    strncpy(temp, msg, 65);
+    temp[65] = '\0';
+
+    if (app->log_count < 7) {
+        strcpy(app->log_buffers[app->log_count], temp);
         app->logs[app->log_count] = app->log_buffers[app->log_count];
         app->log_count++;
     } else {
         // Shift previous logs
-        for (int i = 0; i < 11; i++) {
+        for (int i = 0; i < 6; i++) {
             strcpy(app->log_buffers[i], app->log_buffers[i + 1]);
         }
-        strcpy(app->log_buffers[11], msg);
-        app->log_count = 12;
+        strcpy(app->log_buffers[6], temp);
+        app->log_count = 7;
     }
 }
 
 static void clear_logs(AppStateData *app) {
     app->log_count = 0;
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < 7; i++) {
         app->logs[i] = NULL;
         app->log_buffers[i][0] = '\0';
     }
